@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preclass Product Metrics Dashboard · Nhóm Nhật &amp; Tâm</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c687a;
+      --border: #e3e8f0;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --slate-soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.2px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .meta-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #f8fafc;
+    }
+    section { margin-bottom: 26px; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title h2 { margin: 0; font-size: 17px; }
+    .section-title span { font-size: 12.5px; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kpi-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge.outcome { background: var(--teal-soft); color: #0f766e; }
+    .badge.output { background: var(--primary-soft); color: #1d4ed8; }
+    .badge.guardrail { background: var(--amber-soft); color: #b45309; }
+    .kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 4px; }
+    .kpi-sub { font-size: 12.5px; color: var(--text); margin-bottom: 8px; }
+    .kpi-denom {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .chart-card.full { grid-column: 1 / -1; }
+    .chart-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .chart-q { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    svg { width: 100%; height: auto; display: block; }
+    .callout {
+      margin-top: 10px;
+      background: var(--slate-soft);
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .placeholder-box {
+      background: var(--card);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 20px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Preclass · Dashboard Đo Lường Sản Phẩm AI</h1>
+        <p>Câu hỏi kinh doanh: <strong>Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?</strong></p>
+      </div>
+      <div class="meta-pill">Cửa sổ đo: 07/10–30/11/2026 · Sau lọc: 2.036 tài khoản (bỏ dev, labcoach-k3, không ghi)</div>
+    </header>
+
+    <!-- PHẦN A -->
+    <section>
+      <div class="section-title">
+        <h2>A. Tổng quan cho Sếp (6 thẻ KPI)</h2>
+        <span>Đọc nhanh trong 30 giây · Đã lọc tài khoản nội bộ/test · Ghi rõ mẫu số từng tỷ lệ</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">1. Học viên hoạt động</span>
+              <span class="badge output">Output</span>
+            </div>
+            <div class="kpi-value">588 <span style="font-size:16px;font-weight:600;color:#64748b">(28,9%)</span></div>
+            <div class="kpi-sub">Có ≥ 1 hành động ở file 02, 04, 05, 07 hoặc 08 (không tính file 06 lời AI tự hiện).</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>2.036</strong> tài khoản sau lọc (67,6% tài khoản toàn hệ thống chưa từng mở app).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">2. Xem hết ≥ 1 video</span>
+              <span class="badge outcome">Outcome</span>
+            </div>
+            <div class="kpi-value" style="color:#0f766e">35,7% <span style="font-size:16px;font-weight:600;color:#64748b">(208 người)</span></div>
+            <div class="kpi-sub">Có ≥ 1 cặp người × video đạt độ phủ phát bỏ trùng ≥ 80% độ dài (42,5% theo cặp mở).</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>583</strong> học viên có mở video trong 07/10–30/11 (bỏ 6 video trống độ dài).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">3. Quay lại trong 7 ngày</span>
+              <span class="badge outcome">Outcome</span>
+            </div>
+            <div class="kpi-value" style="color:#0f766e">49,5% <span style="font-size:16px;font-weight:600;color:#64748b">(188 người)</span></div>
+            <div class="kpi-sub">Có thêm ≥ 1 ngày học khác (xem video, tự viết AI, viết sổ) trong ngày 1–7 sau ngày học đầu.</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>380</strong> học viên có ngày học đầu trong 07/10–23/11 (đủ 7 ngày theo dõi).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">4. Tự viết hỏi Trợ giảng AI</span>
+              <span class="badge output">Output</span>
+            </div>
+            <div class="kpi-value" style="color:#2563eb">29,8% <span style="font-size:16px;font-weight:600;color:#64748b">(175 người)</span></div>
+            <div class="kpi-sub">Có ≥ 1 tin nhắn tự gõ cho AI (nếu tính cả tin bấm nút tự điền: 205/588 = 34,9%).</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>588</strong> học viên hoạt động trong 07/10–30/11 (tổng 1.110 tin tự viết).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">5. Viết Sổ hiểu bài</span>
+              <span class="badge outcome">Outcome</span>
+            </div>
+            <div class="kpi-value" style="color:#0f766e">8,0% <span style="font-size:16px;font-weight:600;color:#64748b">(25 người)</span></div>
+            <div class="kpi-sub">Có ≥ 1 ý chính tự viết (36,0% mở sổ; đặc biệt <strong>64,0%</strong> người đã viết quay lại sửa sau nhận xét).</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>314</strong> học viên hoạt động từ ngày ra mắt sổ 17/11–30/11.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-label">6. Tỷ lệ tin bấm nút AI</span>
+              <span class="badge guardrail">Canh chừng</span>
+            </div>
+            <div class="kpi-value" style="color:#b45309">32,2% <span style="font-size:16px;font-weight:600;color:#64748b">(526 tin)</span></div>
+            <div class="kpi-sub">Tin do app tự điền khi bấm nút gợi ý · Độ trễ AI trung vị: <strong>2,44s</strong> (p90: 4,73s).</div>
+          </div>
+          <div class="kpi-denom">Mẫu số: <strong>1.636</strong> tổng tin nhắn chat AI sau lọc trong 07/10–30/11.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN B -->
+    <section>
+      <div class="section-title">
+        <h2>B. Chi tiết theo 3 tính năng</h2>
+        <span>Mỗi biểu đồ trả lời đúng 1 câu hỏi cho PM từng tính năng</span>
+      </div>
+
+      <div class="charts-grid">
+        <!-- B1: Video -->
+        <div class="chart-card">
+          <h3>B1. Xem video — Người học bỏ dở ở đoạn nào?</h3>
+          <p class="chart-q">Câu hỏi: Trong 2.935 cặp có phát đoạn video (từ 4.930 cặp mở), tỷ lệ giữ chân tụt mạnh nhất ở % độ dài nào?</p>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#2563eb"></span>Số cặp đạt độ phủ bỏ trùng ≥ X%</span>
+            <span class="legend-item"><span class="dot" style="background:#0d9488"></span>Ngưỡng xem hết (≥ 80%: 2.095 cặp)</span>
+          </div>
+          <svg id="chart-video" viewBox="0 0 540 240"></svg>
+          <div class="callout">
+            <strong>Phát hiện chính:</strong> 1.995/4.930 cặp mở video (40,5%) không phát đoạn nào. Trong nhóm có phát, tụt mạnh nhất ở 0–10% đầu (2.935 → 2.622 cặp), sau đó 79,9% nhóm vượt mốc 10% sẽ xem tới ≥ 80%.
+          </div>
+        </div>
+
+        <!-- B3: Sổ hiểu bài -->
+        <div class="chart-card">
+          <h3>B3. Sổ hiểu bài — Từ ngày ra mắt 17/11, ai mở, ai viết, ai sửa lại?</h3>
+          <p class="chart-q">Câu hỏi: Mức chuyển đổi từ mở tab → viết ý chính → nhờ Snoop nhận xét lại theo từng ngày ra sao?</p>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#93c5fd"></span>Mở sổ</span>
+            <span class="legend-item"><span class="dot" style="background:#2563eb"></span>Viết ý chính</span>
+            <span class="legend-item"><span class="dot" style="background:#0d9488"></span>Nhờ nhận xét lại (lần ≥ 2)</span>
+          </div>
+          <svg id="chart-notebook" viewBox="0 0 540 240"></svg>
+          <div class="callout">
+            <strong>Phát hiện chính:</strong> Nghẽn ở bước mở → viết (chỉ 25/113 = 22,1% người mở chịu viết), nhưng sau khi viết có tới 16/25 (64,0%) sửa lại nhờ nhận xét tiếp. Đột biến ngày 27/11 (45 mở, 9 viết, 7 sửa lại).
+          </div>
+        </div>
+
+        <!-- B2: Trợ giảng AI (2 panels side by side) -->
+        <div class="chart-card full">
+          <h3>B2. Trợ giảng AI — Học viên hỏi ở ngày học nào và phút thứ mấy của video?</h3>
+          <p class="chart-q">Câu hỏi: Tin nhắn tự viết vs bấm nút tập trung ở ngày học nào, và học viên thường vướng ở mốc thời gian nào trong bài giảng?</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <div class="legend">
+                <span class="legend-item"><span class="dot" style="background:#2563eb"></span>Tin tự viết (1.110)</span>
+                <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>Tin bấm nút (526)</span>
+              </div>
+              <svg id="chart-chat-day" viewBox="0 0 540 230"></svg>
+            </div>
+            <div>
+              <div class="legend">
+                <span class="legend-item"><span class="dot" style="background:#e11d48;border-radius:50%"></span>Cụm tin nhắn theo (Phút trong video × Ngày học) — chấm càng to càng nhiều tin</span>
+              </div>
+              <svg id="chart-chat-scatter" viewBox="0 0 540 230"></svg>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Phát hiện chính:</strong> Ngày học 1 chiếm tới 496/1.636 tin (30,3%); tin hỏi dồn dày nhất ở <strong>phút 0</strong> (đầu video) và các mốc phút 2–3 của Ngày 1, Ngày 4, Ngày 26. Nhóm tự viết hỏi AI có tỷ lệ xem hết ≥ 1 video đạt <strong>65,1%</strong> (so với 23,0% ở nhóm không hỏi).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN C -->
+    <section>
+      <div class="section-title">
+        <h2>C. Phân nhóm người dùng (Chặng 4)</h2>
+        <span>Sẽ cập nhật sau khi hoàn thành phân nhóm hành vi &amp; đào sâu 4 pro user ở Chặng 4</span>
+      </div>
+      <div class="placeholder-box">
+        Chờ số liệu phân nhóm từ Chặng 4 (Ghé qua / Học đều / Học chủ động — Pro user) để hoàn thiện bảng so sánh 3 tính năng và chụp <code>dashboard.png</code> bản cuối.
+      </div>
+    </section>
+
+    <footer>
+      Nguồn dữ liệu: Bảng tổng hợp từ <code>work/analysis/bang/</code> (Preclass log 07/10–30/11/2026) · Không chứa dữ liệu gốc hay nội dung tin nhắn của người học.
+    </footer>
+  </div>
+
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, text) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    // 1. Video retention curve (b_video_bo_do.csv)
+    (function renderVideo() {
+      const data = [
+        [0,2935],[5,2737],[10,2622],[15,2555],[20,2483],[25,2442],[30,2400],
+        [35,2364],[40,2330],[45,2286],[50,2256],[55,2224],[60,2196],[65,2172],
+        [70,2144],[75,2117],[80,2095],[85,2062],[90,2032],[95,1955],[100,1851]
+      ];
+      const svg = document.getElementById("chart-video");
+      const m = { t: 16, r: 22, b: 34, l: 48 }, W = 540, H = 240;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const x = p => m.l + (p / 100) * pw;
+      const y = v => m.t + ph - (v / 3200) * ph;
+
+      // Grid lines
+      [0, 1000, 2000, 3000].forEach(v => {
+        svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+        svg.appendChild(el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748b" }, v.toLocaleString("vi-VN")));
+      });
+      [0, 20, 40, 60, 80, 100].forEach(p => {
+        svg.appendChild(el("text", { x: x(p), y: H - 10, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b" }, p + "%"));
+      });
+
+      // Area + line
+      const pts = data.map(([p, v]) => `${x(p).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      svg.appendChild(el("polygon", {
+        points: `${x(0)},${y(0)} ${pts} ${x(100)},${y(0)}`,
+        fill: "rgba(37, 99, 235, 0.10)"
+      }));
+      svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: "#2563eb", "stroke-width": 2.6 }));
+
+      // 80% threshold vertical line
+      svg.appendChild(el("line", { x1: x(80), x2: x(80), y1: m.t, y2: y(0), stroke: "#0d9488", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+      svg.appendChild(el("circle", { cx: x(80), cy: y(2095), r: 5, fill: "#0d9488", stroke: "#fff", "stroke-width": 1.5 }));
+      svg.appendChild(el("text", { x: x(80) - 6, y: y(2095) - 10, "text-anchor": "end", "font-size": 11, "font-weight": 700, fill: "#0f766e" }, "≥80%: 2.095 cặp"));
+      svg.appendChild(el("circle", { cx: x(0), cy: y(2935), r: 4, fill: "#2563eb" }));
+      svg.appendChild(el("text", { x: x(0) + 6, y: y(2935) - 4, "font-size": 10.5, "font-weight": 600, fill: "#1d4ed8" }, "2.935"));
+    })();
+
+    // 2. Notebook daily bars (b_so_theo_ngay.csv)
+    (function renderNotebook() {
+      const data = [
+        ["17/11",10,3,0],["18/11",10,1,0],["19/11",8,1,1],["20/11",7,1,0],
+        ["21/11",4,0,0],["22/11",7,2,1],["23/11",9,1,0],["24/11",5,1,1],
+        ["25/11",8,2,2],["26/11",8,4,3],["27/11",45,9,7],["28/11",11,0,0],
+        ["29/11",7,1,1],["30/11",7,2,1]
+      ];
+      const svg = document.getElementById("chart-notebook");
+      const m = { t: 16, r: 16, b: 34, l: 38 }, W = 540, H = 240;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const y = v => m.t + ph - (v / 50) * ph;
+      const step = pw / data.length;
+
+      [0, 10, 20, 30, 40, 50].forEach(v => {
+        svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+        svg.appendChild(el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748b" }, v));
+      });
+
+      data.forEach(([day, open, write, rev], i) => {
+        const gx = m.l + i * step + 3;
+        const bw = (step - 8) / 3;
+        const bars = [[open, "#93c5fd"], [write, "#2563eb"], [rev, "#0d9488"]];
+        bars.forEach(([val, col], j) => {
+          const h = y(0) - y(val);
+          if (h > 0) svg.appendChild(el("rect", { x: gx + j * bw, y: y(val), width: Math.max(bw - 1, 2), height: h, fill: col, rx: 1.5 }));
+        });
+        if (i % 2 === 0 || day === "27/11") {
+          svg.appendChild(el("text", { x: gx + (step - 8) / 2, y: H - 10, "text-anchor": "middle", "font-size": 9.8, fill: day === "27/11" ? "#1d4ed8" : "#64748b", "font-weight": day === "27/11" ? 700 : 400 }, day));
+        }
+        if (day === "27/11") {
+          svg.appendChild(el("text", { x: gx + (step - 8) / 2, y: y(45) - 5, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#1d4ed8" }, "45 / 9 / 7"));
+        }
+      });
+    })();
+
+    // 3. Chat by ngay_hoc stacked bar (b_chat_theo_ngay_hoc.csv)
+    (function renderChatDay() {
+      const data = [
+        [1,333,163],[2,91,49],[3,110,66],[4,153,55],[5,75,49],[6,34,16],[7,41,48],
+        [8,57,49],[9,59,12],[10,3,2],[11,11,6],[12,1,0],[13,18,3],[14,58,5],[15,31,3],[26,34,0],[27,1,0]
+      ];
+      const svg = document.getElementById("chart-chat-day");
+      const m = { t: 16, r: 12, b: 34, l: 38 }, W = 540, H = 230;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const y = v => m.t + ph - (v / 520) * ph;
+      const step = pw / data.length;
+
+      [0, 100, 200, 300, 400, 500].forEach(v => {
+        svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "#e2e8f0", "stroke-dasharray": "3,3" }));
+        svg.appendChild(el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 10, fill: "#64748b" }, v));
+      });
+
+      data.forEach(([d, self, btn], i) => {
+        const bx = m.l + i * step + 4;
+        const bw = step - 8;
+        const h1 = y(0) - y(self);
+        const h2 = y(self) - y(self + btn);
+        if (h1 > 0) svg.appendChild(el("rect", { x: bx, y: y(self), width: bw, height: h1, fill: "#2563eb", rx: 1.5 }));
+        if (h2 > 0) svg.appendChild(el("rect", { x: bx, y: y(self + btn), width: bw, height: h2, fill: "#f59e0b", rx: 1.5 }));
+        svg.appendChild(el("text", { x: bx + bw / 2, y: H - 10, "text-anchor": "middle", "font-size": 9.8, fill: "#64748b" }, "N" + d));
+        if (d === 1 || d === 4) {
+          svg.appendChild(el("text", { x: bx + bw / 2, y: y(self + btn) - 4, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#1e293b" }, self + btn));
+        }
+      });
+    })();
+
+    // 4. Chat scatter by minute x ngay_hoc (b_chat_vi_tri.csv)
+    (function renderChatScatter() {
+      const pts = [
+        [1,0,94],[1,1,37],[1,2,35],[1,3,45],[1,4,10],[1,5,32],[1,6,13],
+        [2,0,25],[2,1,2],[2,2,20],[2,3,8],[2,4,12],[2,5,13],
+        [3,0,21],[3,1,15],[3,2,28],[3,3,17],
+        [4,0,40],[4,1,17],[4,2,12],[4,3,30],
+        [5,0,12],[5,1,7],[5,2,7],[5,3,5],[5,4,7],
+        [6,0,14],[6,1,4],[6,2,1],[6,3,4],[6,4,3],[6,5,3],
+        [7,0,21],[7,1,2],[7,2,5],[7,3,1],[7,4,10],
+        [8,0,11],[8,1,6],[8,2,7],[8,3,9],[8,4,3],
+        [9,0,15],[9,1,8],[9,2,6],[9,3,19],[9,4,4],
+        [10,0,1],[10,1,1],[10,2,1],[11,0,2],[11,2,2],[11,3,4],[12,0,1],
+        [13,0,4],[13,1,8],[13,3,1],[13,4,4],
+        [14,0,12],[14,1,6],[14,2,18],[14,3,10],[14,4,7],
+        [15,0,8],[15,1,1],[15,2,1],[15,3,1],
+        [26,0,5],[26,1,4],[26,2,21],[26,4,2],[27,1,1]
+      ];
+      const days = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,26,27];
+      const svg = document.getElementById("chart-chat-scatter");
+      const m = { t: 16, r: 24, b: 34, l: 44 }, W = 540, H = 230;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const x = min => m.l + (min / 6) * pw;
+      const y = d => m.t + (days.indexOf(d) / (days.length - 1)) * ph;
+
+      [0,1,2,3,4,5,6].forEach(min => {
+        svg.appendChild(el("line", { x1: x(min), x2: x(min), y1: m.t, y2: H - m.b, stroke: "#f1f5f9" }));
+        svg.appendChild(el("text", { x: x(min), y: H - 10, "text-anchor": "middle", "font-size": 10, fill: "#64748b" }, "Phút " + min));
+      });
+      [1,4,8,14,26].forEach(d => {
+        svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(d), y2: y(d), stroke: "#f1f5f9" }));
+        svg.appendChild(el("text", { x: m.l - 8, y: y(d) + 3.5, "text-anchor": "end", "font-size": 10, fill: "#64748b" }, "N" + d));
+      });
+      pts.forEach(([d, min, cnt]) => {
+        const r = Math.max(2.5, Math.sqrt(cnt) * 1.35);
+        svg.appendChild(el("circle", { cx: x(min), cy: y(d), r: r.toFixed(1), fill: "rgba(225, 29, 72, 0.58)", stroke: "#be123c", "stroke-width": 0.7 }));
+      });
+    })();
+  </script>
+</body>
+</html>

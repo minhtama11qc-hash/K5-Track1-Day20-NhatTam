@@ -9,11 +9,11 @@ Chọn ngẫu nhiên (`random_state=20`) trong các cặp sau lọc, từ 07/10.
 | 3 | HVFA75C6 × d05-r2-v02 | Tâm | | |
 | 4 | HVFAD227 × d03-r2-v06 | Tâm | | |
 | 5 | HV4F0E3E × d07-r2-v01 | Tâm | | |
-| 6 | HVDD0F67 × d01-r1-v02 | Nhật | | |
-| 7 | HV2FBEA3 × d15-r1-v03 | Nhật | | |
-| 8 | HVD29C27 × d27-r1-v03 | Nhật | | |
-| 9 | HVFE6ABE × d10-r2-v04 | Nhật | | |
-| 10 | HV4CB043 × d01-r1-v01 | Nhật | | |
+| 6 | HVDD0F67 × d01-r1-v02 | Nhật | không | Chỉ có 1 dòng `video_opened` lúc 0.0s, không có đoạn phát nào được ghi lại |
+| 7 | HV2FBEA3 × d15-r1-v03 | Nhật | có | Phát liền mạch 0–87.4s rồi 87.4–136.1s (100% độ dài 136.1s) và có `video_ended` |
+| 8 | HVD29C27 × d27-r1-v03 | Nhật | không | Mở từ 357.9s, tua sang 455.2s rồi chỉ phát đoạn cuối 455.2–649s (~30% video); có `video_ended` nhưng thực chất không xem hết |
+| 9 | HVFE6ABE × d10-r2-v04 | Nhật | có | Phát liên tục các đoạn 0–3.9s, 3.9–171.7s, 171.7–210.7s, 210.7–216.8s (100% độ dài 216.8s) và `video_ended` |
+| 10 | HV4CB043 × d01-r1-v01 | Nhật | không | Chỉ có 1 dòng `video_opened` lúc 0.0s, không có bất kỳ đoạn phát nào |
 
 ## Cặp 1: HVCBC3F2 × d02-r2-v05 (dài 223.8 giây)
 
