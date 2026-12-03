@@ -50,6 +50,10 @@ Tổng: 2.115 → **2.036** tài khoản. Bỏ thêm chỉ làm người hoạt 
 | N4 | Ai dùng Sổ hiểu bài, mẫu số | Có ít nhất một bản viết (`hoc_vien_viet`), chia người hoạt động **từ 17/11** | 25/314 = 8,0% | Mở tab là dùng; mẫu số khác | Mở: 113/314 = 36,0%. Viết chia 588: 4,3%; chia 2.036: 1,2%. Mở chia 2.036: 5,6% | Mở tab chưa tạo giá trị; 88 người mở mà không viết. Sổ ra mắt 17/11 nên tính người chỉ dùng app trước đó là không công bằng |
 | N5 | Thế nào là quay lại | Có ngày học khác trong ngày 1–7 sau ngày học đầu (ngày học: phát video, tự viết tin hoặc viết sổ); mẫu số: người có ngày đầu 07/10–23/11 | 188/380 = 49,5% | Đếm số phiên: ≥ 2 `session_started` trong ngày 0–7 | 212/380 = 55,8%. Cả kỳ: ≥ 2 phiên 326/588 = 55,4%, ≥ 2 ngày có học 229/588 = 38,9% | 42 người có ≥ 2 phiên nhưng chỉ trong một ngày, nên đếm phiên là thổi phồng. Mốc đầu ≤ 23/11 để ai cũng có đủ 7 ngày. Nếu bắt buộc sang **ngày học mới** (khớp kết luận nhịp Chặng 1): 165/380 = 43,4%. Nhóm K4 có thể đã học trước 07/10 nên "ngày đầu" của họ bị cắt |
 
+**Kiểm thêm cho N3 (bằng đồng hồ, [analysis/kiem_dong_ho.py](analysis/kiem_dong_ho.py)):** các đoạn "đã phát" có thể dài hơn thời gian thật. Ví dụ cặp 4 của phiếu kiểm tay: ở lần mở đầu, log ghi đã phát khoảng 165 giây nhưng chỉ cách lúc mở 33 giây, trong khi tốc độ gần như luôn được ghi là 1×; chưa rõ do tua hay tốc độ không được ghi đủ, hay do lỗi log.
+- Trong 2.095 cặp "xem hết", 44 cặp (2,1%, 21 người) phát nhiều hơn 2 lần thời gian đồng hồ. Bỏ chúng: 2.051/4.930 = 41,6% cặp; 198/583 = 34,0% người (thay vì 42,5% và 35,7%). Ngưỡng 1,5 lần bỏ 80 cặp, còn 40,9%; ngưỡng 1,25 lần bỏ 223 cặp, còn 38,0%. Số giảm nhẹ nên giữ luật chính, coi 42,5% là mức trên. Thời gian đồng hồ tính rộng tay, nên số cặp bất thường là mức tối thiểu.
+- Trong 1.995 cặp không có đoạn phát, 1.428 cặp chỉ mở một lần và 1.481 cặp có dấu vết kéo dài dưới 30 giây: phần lớn giống mở rồi bỏ, nhưng không loại trừ được log thiếu. 163 người chỉ có loại cặp này.
+
 ## Kiểm tay 10 cặp người × video (Bước 4)
 Khớp … / 10. Những trường hợp lệch và vì sao: *(chờ hai bạn điền từ [phiếu kiểm tay](analysis/kiem-tay.md))*
 
