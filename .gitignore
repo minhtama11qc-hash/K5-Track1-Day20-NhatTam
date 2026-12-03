@@ -2,3 +2,6 @@
 __pycache__/
 .ipynb_checkpoints/
 *.zip
+
+# Phiếu và mẫu có chữ người học: chỉ để trên máy, không đẩy lên
+.local/

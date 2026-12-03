@@ -2,7 +2,7 @@
 
 | So sánh | Khớp / 30 | % |
 |---|---|---|
-| Người 1 với người 2 (trước khi chốt) | | |
+| Người 1 với người 2 (trước khi chốt) | 16 / 30 | 53,3% (kappa 0,43) |
 | Model (prompt v1) với nhãn chốt | | |
 | Model (prompt v2) với nhãn chốt | | |
 
