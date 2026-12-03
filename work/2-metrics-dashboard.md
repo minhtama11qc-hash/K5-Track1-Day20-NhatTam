@@ -65,9 +65,12 @@ Tổng: 2.115 → **2.036** tài khoản. Bỏ thêm chỉ làm người hoạt 
 - Trong 1.995 cặp không có đoạn phát, 1.428 cặp chỉ mở một lần và 1.481 cặp có dấu vết kéo dài dưới 30 giây: phần lớn giống mở rồi bỏ, nhưng không loại trừ được log thiếu. 163 người chỉ có loại cặp này.
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
+**Khớp 9 / 10** (Tâm, cặp 1–5: 4/5; Nhật, cặp 6–10: 5/5). Chi tiết: [phiếu kiểm tay](analysis/kiem-tay.md).
+
+Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "có" (93%), kiểm tay kết luận "không", vì log ghi phát 164,7 giây trong 33 giây và 108,2 giây trong 9 giây. Luật chỉ cộng đoạn, không so với đồng hồ; mức ảnh hưởng đã đo ở mục kiểm thêm cho N3.
+
 - **Phần của Nhật (Cặp 6–10 trong [kiem-tay.md](analysis/kiem-tay.md)):** Khớp **5 / 5** với luật `≥ 80% bỏ trùng` trong [dap-an-luat.md](analysis/dap-an-luat.md).
   - Đáng chú ý nhất là **Cặp 8 (`HVD29C27 × d27-r1-v03`)**: có sự kiện `video_ended` nhưng thực chất mở từ giây 357.9, tua sang 455.2 và chỉ phát đoạn cuối 455.2–649s (~30% video) → cả kiểm tay lẫn luật `≥ 80%` đều kết luận **không xem hết**, chứng minh dùng `video_ended` sẽ bắt nhầm.
-- **Phần của Tâm (Cặp 1–5):** *(chờ Tâm điền nốt vào `kiem-tay.md` rồi chốt tổng số khớp / 10).*
 
 ## Đối chiếu với AI (Bước 4)
 *(Công cụ: **Claude** — đã tắt mục "Giúp cải thiện các mô hình AI của chúng tôi" trong Quyền riêng tư trước khi tải 5 file `01`–`05` lên).*

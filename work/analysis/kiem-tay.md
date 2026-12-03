@@ -4,11 +4,11 @@ Chọn ngẫu nhiên (`random_state=20`) trong các cặp sau lọc, từ 07/10.
 
 | # | Người × video | Người kiểm | Xem hết? (có/không) | Lý do |
 |---|---|---|---|---|
-| 1 | HVCBC3F2 × d02-r2-v05 | Tâm | | |
-| 2 | HV539DFD × d09-r2-v01 | Tâm | | |
-| 3 | HVFA75C6 × d05-r2-v02 | Tâm | | |
-| 4 | HVFAD227 × d03-r2-v06 | Tâm | | |
-| 5 | HV4F0E3E × d07-r2-v01 | Tâm | | |
+| 1 | HVCBC3F2 × d02-r2-v05 | Tâm | không | Chỉ có một dòng `video_opened` (mở từ giây 0), không có đoạn phát nào. Có thể mở rồi bỏ, cũng có thể log thiếu |
+| 2 | HV539DFD × d09-r2-v01 | Tâm | có | Lần mở thứ hai có các đoạn nối liền 0–113, 113–185,6, 185,6–211,8, 211,8–262,2, phủ 100%. Từ lúc mở tới lúc hết là 481 giây, đủ để phát 262 giây; có thêm `video_ended` |
+| 3 | HVFA75C6 × d05-r2-v02 | Tâm | có | Hai đoạn 0–174 và 174–219,8 phủ 100%. Đồng hồ trôi 224 giây, khớp với 220 giây phát; có thêm `video_ended` |
+| 4 | HVFAD227 × d03-r2-v06 | Tâm | không | Cộng đoạn: ngày 10/11 phát 164,7/190,9 = 86%, ngày 12/11 phát 108,2/190,9 = 57%, gộp bỏ trùng 178,1 = 93%. Nhưng ngày 10/11 chỉ cách lúc mở 33 giây, ngày 12/11 chỉ 9 giây, không đủ thời gian để xem thật |
+| 5 | HV4F0E3E × d07-r2-v01 | Tâm | không | Chỉ có hai dòng `video_opened` cách nhau 14 giây, không có đoạn phát nào. Có thể mở rồi bỏ, cũng có thể log thiếu |
 | 6 | HVDD0F67 × d01-r1-v02 | Nhật | không | Chỉ có 1 dòng `video_opened` lúc 0.0s, không có đoạn phát nào được ghi lại |
 | 7 | HV2FBEA3 × d15-r1-v03 | Nhật | có | Phát liền mạch 0–87.4s rồi 87.4–136.1s (100% độ dài 136.1s) và có `video_ended` |
 | 8 | HVD29C27 × d27-r1-v03 | Nhật | không | Mở từ 357.9s, tua sang 455.2s rồi chỉ phát đoạn cuối 455.2–649s (~30% video); có `video_ended` nhưng thực chất không xem hết |
