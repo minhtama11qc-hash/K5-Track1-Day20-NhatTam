@@ -55,7 +55,7 @@ Tổng: 2.115 → **2.036** tài khoản. Bỏ thêm chỉ làm người hoạt 
 - Trong 1.995 cặp không có đoạn phát, 1.428 cặp chỉ mở một lần và 1.481 cặp có dấu vết kéo dài dưới 30 giây: phần lớn giống mở rồi bỏ, nhưng không loại trừ được log thiếu. 163 người chỉ có loại cặp này.
 
 ## Kiểm tay 10 cặp người × video (Bước 4)
-Khớp … / 10. Những trường hợp lệch và vì sao: *(chờ hai bạn điền từ [phiếu kiểm tay](analysis/kiem-tay.md))*
+Khớp … / 10 (Tâm, cặp 1–5: **4/5**; Nhật, cặp 6–10: *chưa kiểm*). Chi tiết: [phiếu kiểm tay](analysis/kiem-tay.md). Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "có" (93%), kiểm tay kết luận "không", vì log ghi phát 164,7 giây trong 33 giây và 108,2 giây trong 9 giây. Luật chỉ cộng đoạn, không so với đồng hồ; mức ảnh hưởng đã đo ở mục kiểm thêm cho N3.
 
 ## Đối chiếu với AI (Bước 4)
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
