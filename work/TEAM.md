@@ -2,8 +2,8 @@
 
 | | Họ tên | GitHub |
 |---|---|---|
-| Người 1 | Tâm | |
-| Người 2 | Nhật | |
+| Người 1 | Tâm | [minhtama11qc-hash](https://github.com/minhtama11qc-hash) |
+| Người 2 | Nhật | [moyymochi11](https://github.com/moyymochi11) |
 
 ## Ai làm phần nào
 
