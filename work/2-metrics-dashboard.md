@@ -122,7 +122,7 @@ Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** `dashboard/dashboard.png` *(chụp lại bản hoàn chỉnh sau khi ghép phần C ở Chặng 4)* · **Nguồn:** [dashboard/dashboard.html](dashboard/dashboard.html) *(dựng từ các bảng tổng hợp trong `work/analysis/bang/`, không chứa data gốc hay chữ của người học)*.
+**Ảnh dashboard:** [dashboard/dashboard.png](dashboard/dashboard.png) *(đủ 3 phần A, B, C)* · **Nguồn:** [dashboard/dashboard.html](dashboard/dashboard.html) *(dựng từ các bảng tổng hợp trong `work/analysis/bang/`, không chứa data gốc hay chữ của người học)*.
 
 ### A. Tổng quan (tối đa 6 thẻ)
 
@@ -141,6 +141,10 @@ Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "
 - **Sổ hiểu bài (từ 17/11):** `113/314` (`36,0%`) người hoạt động đã mở tab sổ, nhưng chỉ `25` người (`8,0%` người hoạt động; `22,1%` người mở sổ) thật sự viết ý chính. Tuy nhiên, trong `25` người viết có tới **`16/25` (`64,0%`)** sửa lại và nhờ Snoop nhận xét từ lần thứ 2 trở lên. Ngày `27/11` tăng vọt (`45` lượt mở, `9` người viết, `7` người nhờ nhận xét lại).
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
+*(Chi tiết tại [work/4-segments.md](4-segments.md) và [work/analysis/bang/c_phan_nhom.csv](analysis/bang/c_phan_nhom.csv), tính trên `588` học viên hoạt động sau lọc `07/10–30/11`).*
+- **Ghé qua (`406` · `69,0%`):** TB `2,1` ngày, `0,3` video xem hết, `0,6` tin tự viết, `9` người viết sổ (`24` ý).
+- **Học đều (`116` · `19,7%`):** TB `6,4` ngày, `10,6` video xem hết, `0,8` tin tự viết (`0,1` reply AI), `3` người viết sổ (`3` ý). *(Đã loại `HV0C9965` về nhóm này do `0` tin tự viết).*
+- **Học chủ động — Pro user (`66` · `11,2%`):** TB `6,8` ngày, `11,3` video xem hết, `12,0` tin tự viết (`2,3` reply AI), `13` người viết sổ (`74` ý = `73,3%` tổng số ý toàn hệ thống).
 
 ### Ba insight *(nháp — Nhật và Tâm cùng rà soát chốt chung)*
 
