@@ -61,8 +61,6 @@ Bảng đủ số ở [analysis/bang/c_phan_nhom.csv](analysis/bang/c_phan_nhom.
 
 **Câu hỏi:** Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?
 
-*(Nháp của Tâm, Nhật soát.)*
-
 **Kết luận** (Có / Không / Chưa đủ chứng cứ): **Chưa đủ chứng cứ** về "hiểu bài trước buổi lớp", nhưng **có tín hiệu đáng đầu tư tiếp vào AI**, với điều kiện đổi cách đo: người học có đi qua bài, có quay lại, nhưng log không ghi người học có hiểu hay không, cũng không ghi giờ buổi lớp.
 
 | Con số chứng minh | Định nghĩa | Mẫu số |

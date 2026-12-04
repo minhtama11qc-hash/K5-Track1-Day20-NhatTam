@@ -153,7 +153,7 @@ Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "
 
 **Đọc nhanh:** pro không xem kỹ hơn học đều (76,8% so với 76,9% cặp có phát xem hết) mà xem nhiều video hơn; học đều hỏi AI gần như chỉ bằng nút (73,6% tin là tin nút).
 
-### Ba insight *(nháp — Nhật và Tâm cùng rà soát chốt chung)*
+### Ba insight
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |
 |---|---|---|---|
