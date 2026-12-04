@@ -142,6 +142,17 @@ Những trường hợp lệch và vì sao: **cặp 4** – luật ≥ 80% ghi "
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
 
+Định nghĩa nhóm và cách tính: [4-segments.md](4-segments.md). Mẫu số: 588 người hoạt động `07/10–30/11` sau lọc. Bảng đủ số: [analysis/bang/c_phan_nhom.csv](analysis/bang/c_phan_nhom.csv). Cột *in nghiêng* là chỉ số dùng để chia nhóm, chỉ để mô tả.
+
+| Nhóm | Số người (%) | Video mở/người | % cặp có phát xem hết | Trung vị video xem hết | % người dùng nút | % tin là tin nút | *Tin tự viết/người* | % mở sổ (từ 17/11) | *% viết sổ* |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chưa học | 149 (25,3%) | 2,8 | — | 0 | 1,3% | 100,0% | *0,0* | 20,5% | *0,0%* |
+| Ghé qua | 210 (35,7%) | 4,6 | 30,3% | 0 | 9,0% | 11,3% | *1,1* | 38,7% | *4,3%* |
+| Học đều | 158 (26,9%) | 14,3 | 76,9% | 2 | 25,9% | 73,6% | *0,6* | 29,9% | *0,0%* |
+| **Học chủ động (pro)** | **71 (12,1%)** | **18,0** | **76,8%** | **6** | **52,1%** | **22,7%** | ***11,0*** | **55,0%** | ***22,5%*** |
+
+**Đọc nhanh:** pro không xem kỹ hơn học đều (76,8% so với 76,9% cặp có phát xem hết) mà xem nhiều video hơn; học đều hỏi AI gần như chỉ bằng nút (73,6% tin là tin nút).
+
 ### Ba insight *(nháp — Nhật và Tâm cùng rà soát chốt chung)*
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |

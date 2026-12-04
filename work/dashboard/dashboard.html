@@ -158,6 +158,15 @@
       color: var(--muted);
       margin-top: 18px;
     }
+    .seg-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .seg-table th, .seg-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    .seg-table th:first-child, .seg-table td:first-child { text-align: left; }
+    .seg-table thead th { background: var(--slate-soft); font-weight: 600; color: var(--muted); font-size: 12px; }
+    .seg-table thead tr.group th { text-align: center; color: var(--text); font-size: 12.5px; }
+    .seg-table td.split, .seg-table th.split { font-style: italic; color: #94a3b8; }
+    .seg-table tr.pro td { background: var(--teal-soft); font-weight: 600; }
+    .seg-name small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+    .seg-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
   </style>
 </head>
 <body>
@@ -318,10 +327,61 @@
     <section>
       <div class="section-title">
         <h2>C. Phân nhóm người dùng (Chặng 4)</h2>
-        <span>Sẽ cập nhật sau khi hoàn thành phân nhóm hành vi &amp; đào sâu 4 pro user ở Chặng 4</span>
+        <span>Pro user và số đông dùng 3 tính năng khác nhau thế nào? · Mẫu số: 588 người hoạt động 07/10–30/11 sau lọc</span>
       </div>
-      <div class="placeholder-box">
-        Chờ số liệu phân nhóm từ Chặng 4 (Ghé qua / Học đều / Học chủ động — Pro user) để hoàn thiện bảng so sánh 3 tính năng và chụp <code>dashboard.png</code> bản cuối.
+      <div class="chart-card full">
+        <table class="seg-table">
+          <thead>
+            <tr class="group">
+              <th></th>
+              <th colspan="4">Video</th>
+              <th colspan="3">Trợ giảng AI</th>
+              <th colspan="2">Sổ hiểu bài</th>
+            </tr>
+            <tr>
+              <th>Nhóm (số người · % người hoạt động)</th>
+              <th>Video mở / người</th>
+              <th>% cặp mở xem hết</th>
+              <th>% cặp có phát xem hết</th>
+              <th>Trung vị video xem hết</th>
+              <th>% người dùng nút</th>
+              <th>% tin là tin nút</th>
+              <th class="split">Tin tự viết / người</th>
+              <th>% mở sổ (từ 17/11)</th>
+              <th class="split">% viết sổ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="seg-name">Chưa học · 149 (25,3%)<small>Có dấu vết nhưng 0 ngày học</small></td>
+              <td>2,8</td><td>0,0%</td><td>—</td><td>0</td>
+              <td>1,3%</td><td>100,0%</td><td class="split">0,0</td>
+              <td>20,5%</td><td class="split">0,0%</td>
+            </tr>
+            <tr>
+              <td class="seg-name">Ghé qua · 210 (35,7%)<small>Đúng 1 ngày học</small></td>
+              <td>4,6</td><td>10,8%</td><td>30,3%</td><td>0</td>
+              <td>9,0%</td><td>11,3%</td><td class="split">1,1</td>
+              <td>38,7%</td><td class="split">4,3%</td>
+            </tr>
+            <tr>
+              <td class="seg-name">Học đều · 158 (26,9%)<small>≥ 2 ngày học, không đạt điều kiện chủ động</small></td>
+              <td>14,3</td><td>55,3%</td><td>76,9%</td><td>2</td>
+              <td>25,9%</td><td>73,6%</td><td class="split">0,6</td>
+              <td>29,9%</td><td class="split">0,0%</td>
+            </tr>
+            <tr class="pro">
+              <td class="seg-name">Học chủ động (pro) · 71 (12,1%)<small>≥ 2 ngày học và (≥ 5 tin tự viết, ≥ 2 lần trả lời bạn học AI hoặc ≥ 1 bản viết sổ)</small></td>
+              <td>18,0</td><td>57,8%</td><td>76,8%</td><td>6</td>
+              <td>52,1%</td><td>22,7%</td><td class="split">11,0</td>
+              <td>55,0%</td><td class="split">22,5%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="seg-note">Cột <em>in nghiêng</em> là chỉ số dùng để chia nhóm, chỉ để mô tả, không dùng để kết luận nhóm khác nhau. Ngày học = ngày có phát video, tự viết tin (bỏ tin bấm nút) hoặc viết sổ. "Xem hết" = phủ bỏ trùng ≥ 80% độ dài. Nguồn: <code>analysis/bang/c_phan_nhom.csv</code>.</p>
+        <div class="callout">
+          <strong>Phát hiện chính:</strong> Pro không xem kỹ hơn mà xem <strong>nhiều hơn</strong>: trong cặp có phát, pro xem hết 76,8%, học đều 76,9%; khác ở số video xem hết (trung vị 6 so với 2). Học đều hỏi AI gần như chỉ bằng nút (73,6% tin là tin nút). Điều pro làm mà nhóm khác hầu như không làm là trả lời bạn học AI: 31/71 pro, so với 6/158 học đều.
+        </div>
       </div>
     </section>
 
