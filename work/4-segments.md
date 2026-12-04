@@ -71,4 +71,4 @@ Bảng đủ số ở [analysis/bang/c_phan_nhom.csv](analysis/bang/c_phan_nhom.
 
 **Một đề xuất cho đội sản phẩm:** Sau mỗi câu trả lời khái niệm của Snoop, cho một bạn học AI hỏi ngược một câu để người học tự giải thích lại. Trả lời bạn học AI là việc pro làm mà nhóm khác gần như không làm (31/71 pro, 6/158 học đều), và là nơi ra các tin nêu ý riêng (ví dụ T01004, T01441). Đo bằng tỷ lệ tin nêu ý riêng; canh chừng tỷ lệ bỏ dở chuỗi.
 
-**Một điều tracking còn thiếu:** Kết quả câu hỏi bật lên giữa video (chọn gì, đúng hay sai, làm lại có đúng không), kèm giờ buổi lớp của từng nhóm. Có hai thứ này mới trả lời được "hiểu bài **trước** buổi lớp"; hiện giờ đông nhất là 9h (198 người), có thể là xem ngay trong lớp.
+**Một điều tracking còn thiếu:** Kết quả câu hỏi bật lên giữa video (chọn gì, đúng hay sai, làm lại có đúng không), kèm giờ buổi lớp của từng nhóm. Có hai thứ này mới trả lời được "hiểu bài **trước** buổi lớp"; hiện giờ đông nhất là 9h (195 người có phát video, sau lọc), có thể là xem ngay trong lớp.

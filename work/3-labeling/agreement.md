@@ -49,7 +49,7 @@ Nguồn: `300` tin ngẫu nhiên (`random_state=21`) từ `1.636` tin sau lọc 
 
 - **Đọc nhanh Bộ A:** Hơn một nửa lượng tin chat (`54,7%` = `45,7%` bị động + `9,0%` không về bài) chưa đạt mức chủ động học. Chỉ **`15,7%`** (`31` tin `hoi_sau` + `16` tin `neu_y_rieng`) thực sự đạt mức đào sâu / kiến tạo.
 - **Quyết định cho thẻ "Dùng trợ giảng AI" trên Dashboard:** Không tính `bam_nut` (`34,3%`) và `coc_loc` (`4,3%`) là chủ động dùng AI. Trên dashboard giữ rõ cả 2 số: `29,8%` người hoạt động có tin tự viết (`175/588`) so với `34,9%` nếu gộp cả bấm nút (`205/588`).
-- **Kiểm lại Giả thuyết 1 (Chặng 2):** Mặc dù nhóm tự viết tin hỏi AI có tỷ lệ xem hết video cao hơn (`65,1%` vs `23,0%`), phân bố nhãn A cho thấy phần lớn tương tác AI vẫn dừng ở mức bị động (`45,7%`) hoặc hỏi đơn lẻ (`29,7%`); chỉ `15,7%` thật sự đào sâu/kiến tạo → cần đào sâu 4 pro user ở Chặng 4 để xem ai mới thực sự học sâu.
+- **Kiểm lại Giả thuyết 1 (Chặng 2):** Mặc dù nhóm tự viết tin hỏi AI có tỷ lệ xem hết video cao hơn (`64,9%` vs `23,2%`), phân bố nhãn A cho thấy phần lớn tương tác AI vẫn dừng ở mức bị động (`45,7%`) hoặc hỏi đơn lẻ (`29,7%`); chỉ `15,7%` thật sự đào sâu/kiến tạo → cần đào sâu 4 pro user ở Chặng 4 để xem ai mới thực sự học sâu.
 
 ### Bộ nhãn B — Nhu cầu người học khi nhắn AI
 
